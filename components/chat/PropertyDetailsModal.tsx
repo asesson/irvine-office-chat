@@ -126,7 +126,7 @@ export default function PropertyDetailsModal({
 
                 {/* Image Type Badge */}
                 {currentImage.image_type && (
-                  <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-medium uppercase">
+                  <div className="absolute top-4 right-4 bg-[#da291c] text-white px-3 py-1 rounded-full text-xs font-medium uppercase">
                     {currentImage.image_type.replace('_', ' ')}
                   </div>
                 )}
@@ -151,7 +151,7 @@ export default function PropertyDetailsModal({
                 onClick={() => setCurrentImageIndex(index)}
                 className={`relative flex-shrink-0 w-20 h-20 rounded overflow-hidden transition-all ${
                   index === currentImageIndex
-                    ? 'ring-4 ring-blue-500 opacity-100'
+                    ? 'ring-4 ring-[#da291c] opacity-100'
                     : 'opacity-60 hover:opacity-100'
                 }`}
               >
@@ -169,40 +169,40 @@ export default function PropertyDetailsModal({
         <div className="p-6 space-y-6">
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <div className="flex items-center gap-2 text-blue-600 mb-2">
+            <div className="bg-red-50 border border-red-200 rounded p-4">
+              <div className="flex items-center gap-2 ic-text-primary mb-2">
                 <Square className="h-5 w-5" />
                 <span className="text-xs font-medium uppercase">Suite</span>
               </div>
-              <p className="text-2xl font-bold text-gray-900">{suite.suite_number}</p>
+              <p className="text-2xl font-bold ic-text-dark">{suite.suite_number}</p>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <div className="flex items-center gap-2 text-blue-600 mb-2">
+            <div className="bg-red-50 border border-red-200 rounded p-4">
+              <div className="flex items-center gap-2 ic-text-primary mb-2">
                 <Layers className="h-5 w-5" />
                 <span className="text-xs font-medium uppercase">Size</span>
               </div>
-              <p className="text-2xl font-bold text-gray-900">{formatSquareFeet(suite.square_footage)}</p>
-              <p className="text-xs text-gray-600">square feet</p>
+              <p className="text-2xl font-bold ic-text-dark">{formatSquareFeet(suite.square_footage)}</p>
+              <p className="text-xs ic-text-gray">square feet</p>
             </div>
 
             {suite.floor_number !== undefined && (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <div className="flex items-center gap-2 text-blue-600 mb-2">
+              <div className="bg-red-50 border border-red-200 rounded p-4">
+                <div className="flex items-center gap-2 ic-text-primary mb-2">
                   <Building className="h-5 w-5" />
                   <span className="text-xs font-medium uppercase">Floor</span>
                 </div>
-                <p className="text-2xl font-bold text-gray-900">{suite.floor_number}</p>
+                <p className="text-2xl font-bold ic-text-dark">{suite.floor_number}</p>
               </div>
             )}
 
             {suite.availability_date && (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <div className="flex items-center gap-2 text-blue-600 mb-2">
+              <div className="bg-red-50 border border-red-200 rounded p-4">
+                <div className="flex items-center gap-2 ic-text-primary mb-2">
                   <Calendar className="h-5 w-5" />
                   <span className="text-xs font-medium uppercase">Available</span>
                 </div>
-                <p className="text-sm font-bold text-gray-900">{formatDate(suite.availability_date)}</p>
+                <p className="text-sm font-bold ic-text-dark">{formatDate(suite.availability_date)}</p>
               </div>
             )}
           </div>
@@ -221,18 +221,18 @@ export default function PropertyDetailsModal({
           {/* Property Type & Layout */}
           {(suite.workspace_type || suite.layout_type) && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                <Info className="h-5 w-5 text-blue-600" />
+              <h3 className="text-lg font-semibold ic-text-dark mb-3 flex items-center gap-2">
+                <Info className="h-5 w-5 ic-text-primary" />
                 Property Features
               </h3>
               <div className="flex gap-2 flex-wrap">
                 {suite.workspace_type && (
-                  <span className="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-medium">
+                  <span className="bg-red-50 ic-text-primary px-4 py-2 rounded font-medium uppercase tracking-wide text-[1.1rem]">
                     {suite.workspace_type}
                   </span>
                 )}
                 {suite.layout_type && (
-                  <span className="bg-gray-100 text-gray-800 px-4 py-2 rounded-lg font-medium">
+                  <span className="bg-gray-100 text-gray-800 px-4 py-2 rounded font-medium uppercase tracking-wide text-[1.1rem]">
                     {suite.layout_type} layout
                   </span>
                 )}
@@ -241,28 +241,28 @@ export default function PropertyDetailsModal({
           )}
 
           {/* Contact Information */}
-          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Contact Information</h3>
+          <div className="bg-gray-50 border border-gray-200 rounded p-6">
+            <h3 className="text-lg font-semibold ic-text-dark mb-4">Contact Information</h3>
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-gray-700">
-                <Phone className="h-5 w-5 text-blue-600" />
-                <a href="tel:8586587700" className="hover:text-blue-600 font-medium">
+              <div className="flex items-center gap-3 ic-text-gray">
+                <Phone className="h-5 w-5 ic-text-primary" />
+                <a href="tel:8586587700" className="hover:ic-text-primary font-medium">
                   (858) 658-7700
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-gray-700">
-                <Mail className="h-5 w-5 text-blue-600" />
-                <a href="mailto:leasing@irvinecompanyoffice.com" className="hover:text-blue-600 font-medium">
+              <div className="flex items-center gap-3 ic-text-gray">
+                <Mail className="h-5 w-5 ic-text-primary" />
+                <a href="mailto:leasing@irvinecompanyoffice.com" className="hover:ic-text-primary font-medium">
                   leasing@irvinecompanyoffice.com
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-gray-700">
-                <ExternalLink className="h-5 w-5 text-blue-600" />
+              <div className="flex items-center gap-3 ic-text-gray">
+                <ExternalLink className="h-5 w-5 ic-text-primary" />
                 <a
                   href="https://www.irvinecompanyoffice.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-blue-600 font-medium"
+                  className="hover:ic-text-primary font-medium"
                 >
                   Visit Official Website
                 </a>
@@ -285,7 +285,7 @@ export default function PropertyDetailsModal({
                 onScheduleTour?.(suite.id);
                 onClose();
               }}
-              className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
+              className="flex-1 ic-button ic-button-primary flex items-center justify-center gap-2"
             >
               <Calendar className="h-4 w-4" />
               Schedule Tour
@@ -296,7 +296,7 @@ export default function PropertyDetailsModal({
                 onContact?.(suite.id);
                 onClose();
               }}
-              className="flex-1 flex items-center justify-center gap-2 bg-white text-blue-600 border-2 border-blue-600 py-3 px-6 rounded-lg hover:bg-blue-50 transition-colors font-medium text-sm"
+              className="flex-1 ic-button flex items-center justify-center gap-2"
             >
               <Phone className="h-4 w-4" />
               Contact Us

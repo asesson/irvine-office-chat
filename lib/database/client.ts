@@ -8,16 +8,18 @@ let pool: Pool | null = null;
  * @returns Database configuration object
  */
 function getDbConfig() {
+  const sslEnabled = process.env.DB_SSL_ENABLED === 'true';
+
   return {
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT || '5432', 10),
     database: process.env.DB_NAME || 'irvine_office_chat',
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD || '',
-    // SSL configuration for AWS RDS
-    ssl: {
+    // SSL configuration for AWS RDS (disabled for local development)
+    ssl: sslEnabled ? {
       rejectUnauthorized: false, // For AWS RDS with self-signed certificates
-    },
+    } : false,
     // Connection pool settings
     max: 20, // Maximum number of clients in the pool
     min: 2, // Minimum number of clients in the pool

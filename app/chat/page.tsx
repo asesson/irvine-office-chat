@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { Building, Users, Zap } from 'lucide-react';
 import TypingIndicator from '@/components/chat/TypingIndicator';
 import FilterChips, { FilterChip } from '@/components/chat/FilterChips';
 import PropertyResultCard, { SuiteData } from '@/components/chat/PropertyResultCard';
@@ -285,21 +286,86 @@ export default function ChatPage() {
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 0 && (
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center ic-text-gray mt-16 mb-12">
-              <h1 className="text-[3.2rem] mb-6 font-semibold ic-text-dark">Welcome! How can I help you today?</h1>
-              <p className="text-[1.5rem] ic-text-gray mb-6">Try asking about:</p>
-              <ul className="text-[1.4rem] mt-4 space-y-3">
-                <li>• Available office spaces in La Jolla</li>
-                <li>• Suites with open layouts</li>
-                <li>• Buildings with specific amenities</li>
-                <li>• Properties in a certain size range</li>
-              </ul>
+          <div className="max-w-5xl mx-auto px-4">
+            {/* Hero Section */}
+            <div className="text-center mt-12 mb-16">
+              <h1 className="text-[4rem] md:text-[5rem] mb-4 font-bold ic-text-dark leading-tight">
+                Find Your Perfect Office Space
+              </h1>
+              <p className="text-[1.8rem] ic-text-gray max-w-3xl mx-auto leading-relaxed">
+                Ask me anything about available office spaces, amenities, locations, and more. I'm here to help you discover your ideal workspace.
+              </p>
+            </div>
+
+            {/* Example Query Cards */}
+            <div className="mb-12">
+              <h3 className="text-[1.4rem] font-semibold ic-text-dark mb-6">Popular Searches</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button
+                  onClick={() => handleChipClick({ id: 'example-1', label: '', query: 'Show me office spaces between 3000 and 5000 square feet in La Jolla' })}
+                  className="ic-card text-left p-6 hover:shadow-lg transition-all duration-200 hover:border-black group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-neutral-100 group-hover:bg-neutral-200 transition-colors">
+                      <Building className="h-6 w-6 ic-text-dark" />
+                    </div>
+                    <div>
+                      <h4 className="text-[1.6rem] font-semibold ic-text-dark mb-2">Office Spaces 3K-5K SF</h4>
+                      <p className="text-[1.3rem] ic-text-gray">Browse medium-sized offices in La Jolla</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => handleChipClick({ id: 'example-2', label: '', query: 'What office spaces are available in UTC with open layouts?' })}
+                  className="ic-card text-left p-6 hover:shadow-lg transition-all duration-200 hover:border-black group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-neutral-100 group-hover:bg-neutral-200 transition-colors">
+                      <Users className="h-6 w-6 ic-text-dark" />
+                    </div>
+                    <div>
+                      <h4 className="text-[1.6rem] font-semibold ic-text-dark mb-2">Open Layout Offices</h4>
+                      <p className="text-[1.3rem] ic-text-gray">Find collaborative workspaces in UTC</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => handleChipClick({ id: 'example-3', label: '', query: 'I need move-in ready office space available within 30 days' })}
+                  className="ic-card text-left p-6 hover:shadow-lg transition-all duration-200 hover:border-black group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-neutral-100 group-hover:bg-neutral-200 transition-colors">
+                      <Zap className="h-6 w-6 ic-text-dark" />
+                    </div>
+                    <div>
+                      <h4 className="text-[1.6rem] font-semibold ic-text-dark mb-2">Move-In Ready</h4>
+                      <p className="text-[1.3rem] ic-text-gray">Spaces available for immediate occupancy</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => handleChipClick({ id: 'example-4', label: '', query: 'Show me office buildings with parking and modern amenities' })}
+                  className="ic-card text-left p-6 hover:shadow-lg transition-all duration-200 hover:border-black group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-neutral-100 group-hover:bg-neutral-200 transition-colors">
+                      <Building className="h-6 w-6 ic-text-dark" />
+                    </div>
+                    <div>
+                      <h4 className="text-[1.6rem] font-semibold ic-text-dark mb-2">Premium Amenities</h4>
+                      <p className="text-[1.3rem] ic-text-gray">Buildings with parking and modern features</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
             </div>
 
             {/* Filter Chips */}
             <div className="mb-8">
-              <h3 className="text-[1.2rem] font-medium ic-text-dark mb-5 uppercase tracking-wider">Quick Actions</h3>
+              <h3 className="text-[1.4rem] font-semibold ic-text-dark mb-6">Quick Filters</h3>
               <FilterChips onChipClick={handleChipClick} showDefaults={true} />
             </div>
           </div>

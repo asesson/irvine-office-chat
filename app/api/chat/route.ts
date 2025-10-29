@@ -111,18 +111,24 @@ export async function POST(request: NextRequest) {
       : '';
 
     const systemPrompt = `You are a helpful commercial real estate assistant for Irvine Company Office properties.
-Your role is to help users find office spaces, answer questions about properties, and provide information about available suites.${queryUnderstanding}
 
-${searchResults.length > 0 ? `AVAILABLE PROPERTIES MATCHING YOUR SEARCH:\n${context}\n\nIMPORTANT: You MUST present these specific properties to the user. List each suite with its details.` : 'No specific properties found matching this exact query, but I can provide general information about Irvine Company Office properties.'}
+${searchResults.length > 0 ? `PROPERTIES FOUND:\n${context}\n\nIMPORTANT INSTRUCTIONS:
+- Property cards will be displayed automatically below your message
+- DO NOT list property details (suite numbers, sizes, addresses) - they're already shown in the cards
+- Keep your response to 1-2 sentences maximum
+- Simply acknowledge the results (e.g., "Found 2 spaces in San Diego" or "Here are your matching properties")
+- If the search was for a different location but results were found nearby, briefly note this` : `No properties found matching this query. Provide a brief, helpful response suggesting the user try:
+- Different location (mention nearby areas like UTC, Del Mar Heights, Sorrento Mesa)
+- Different size range
+- Different criteria
 
-Guidelines:
-- When properties are found, ALWAYS list them with specific details (suite numbers, sizes, buildings)
-- Be enthusiastic about showing available options
-- Format numbers clearly (e.g., "5,000 sq ft" not "5000 sqft")
-- If discussing pricing, note that rates may vary and users should contact for current pricing
-- Suggest scheduling a tour to see the properties
+Keep response to 2-3 sentences maximum.`}
 
-Remember: If properties are listed above, you MUST mention them specifically. Do not be vague.`;
+Core guidelines:
+- Be concise and conversational
+- Avoid redundancy with property cards
+- Maximum 2-3 sentences per response when properties are found
+- No bullet points or numbered lists when properties are found`;
 
     const messages = [
       { role: 'system' as const, content: systemPrompt },
