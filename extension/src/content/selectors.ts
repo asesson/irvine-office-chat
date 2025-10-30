@@ -133,9 +133,11 @@ export function extractNumber(text: string): number | null {
 }
 
 /**
- * Helper to extract price from text
+ * Helper to extract price from text (returns numeric value only)
  */
-export function extractPrice(text: string): string | null {
-  const match = text.match(PATTERNS.RENTAL_RATE);
-  return match ? match[0].trim() : null;
+export function extractPrice(text: string): number | null {
+  const match = text.match(/\$?([\d.]+)/);
+  if (!match) return null;
+  const price = parseFloat(match[1]);
+  return isNaN(price) ? null : price;
 }

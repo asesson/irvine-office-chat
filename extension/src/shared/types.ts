@@ -31,7 +31,8 @@ export interface Suite {
   layout_type?: string; // 'open', 'private', 'mixed'
   is_available: boolean;
   availability_date?: string;
-  rental_rate?: string; // e.g., "$4.30 FSG+E"
+  rental_rate?: number | null; // numeric value only (e.g., 4.30)
+  lease_type?: string | null; // e.g., "FSG+E", "NNN", "MG"
   features?: Record<string, any>;
   description?: string;
   created_at?: string;

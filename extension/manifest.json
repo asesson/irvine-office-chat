@@ -6,16 +6,16 @@
   "permissions": [
     "storage",
     "webRequest",
-    "downloads"
+    "downloads",
+    "alarms"
   ],
   "host_permissions": [
     "*://www.irvinecompanyoffice.com/*",
     "*://*.irvinecompanyoffice.com/*",
-    "http://localhost:3000/*"
+    "http://localhost:3005/*"
   ],
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {

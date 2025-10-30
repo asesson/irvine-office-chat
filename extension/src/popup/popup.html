@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Irvine Office Capture</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+    }
+    .header {
+      border-bottom: 2px solid #da291c;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 18px;
+      color: #2c2c2c;
+      margin: 0 0 4px 0;
+    }
+    .status {
+      font-size: 13px;
+      color: #595959;
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #2c2c2c;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #da291c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #c02318;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .checkbox-wrapper input[type="checkbox"] {
+      width: auto;
+    }
+    .stats {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .stats div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .success {
+      color: #28a745;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .error {
+      color: #dc3545;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏢 Irvine Office Capture</h1>
+    <div class="status" id="status">Loading...</div>
+  </div>
+
+  <div class="section">
+    <div class="stats">
+      <div>
+        <span>Captured:</span>
+        <strong id="captured-count">0</strong>
+      </div>
+      <div>
+        <span>Synced:</span>
+        <strong id="synced-count">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <label for="api-key">API Key</label>
+    <input type="password" id="api-key" placeholder="Enter your API key">
+
+    <label for="api-url" style="margin-top: 12px;">API URL</label>
+    <input type="text" id="api-url" value="http://localhost:3000">
+
+    <div class="checkbox-wrapper">
+      <input type="checkbox" id="auto-sync" checked>
+      <label for="auto-sync" style="margin: 0;">Auto-sync after capture</label>
+    </div>
+  </div>
+
+  <div class="section">
+    <button id="save-settings">💾 Save Settings</button>
+    <button id="sync-now">🔄 Sync Now</button>
+    <button id="clear-data">🗑️ Clear Data</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

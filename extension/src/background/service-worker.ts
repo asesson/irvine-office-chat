@@ -5,7 +5,10 @@
 
 import { CapturedProperty, MessageType, Message, STORAGE_KEYS } from '../shared/types';
 
-console.log('[Background] Service worker initialized');
+// Wrap in self-executing function to avoid top-level await issues
+(function() {
+  console.log('[Background] Service worker initialized');
+})();
 
 /**
  * Listen for messages from content script
@@ -82,44 +85,77 @@ async function syncProperty(property: CapturedProperty): Promise<void> {
   const settingsResult = await chrome.storage.local.get(STORAGE_KEYS.SETTINGS);
   const settings = settingsResult[STORAGE_KEYS.SETTINGS];
 
+  console.log('[Background] Settings:', {
+    hasApiKey: !!settings?.apiKey,
+    apiBaseUrl: settings?.apiBaseUrl,
+    autoSync: settings?.autoSync,
+  });
+
   if (!settings || !settings.apiKey) {
-    throw new Error('API key not configured');
+    const error = 'API key not configured';
+    console.error('[Background] Error:', error);
+    throw new Error(error);
   }
 
-  const apiBaseUrl = settings.apiBaseUrl || 'http://localhost:3000';
+  const apiBaseUrl = settings.apiBaseUrl || 'http://localhost:3005';
+  const url = `${apiBaseUrl}/api/extension/properties`;
 
-  // Call backend API
-  const response = await fetch(`${apiBaseUrl}/api/extension/properties`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-API-Key': settings.apiKey,
-    },
-    body: JSON.stringify(property),
+  console.log('[Background] Sending to:', url);
+  console.log('[Background] Payload:', {
+    building: property.building.name,
+    suites: property.suites.length,
+    images: property.images.length,
   });
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to sync property');
+  try {
+    // Call backend API
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': settings.apiKey,
+      },
+      body: JSON.stringify(property),
+    });
+
+    console.log('[Background] Response status:', response.status);
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('[Background] Error response:', errorText);
+
+      let errorMessage = 'Failed to sync property';
+      try {
+        const errorJson = JSON.parse(errorText);
+        errorMessage = errorJson.message || errorJson.error || errorMessage;
+      } catch (e) {
+        errorMessage = errorText || errorMessage;
+      }
+
+      throw new Error(errorMessage);
+    }
+
+    const result = await response.json();
+    console.log('[Background] Property synced successfully:', result.data);
+
+    // Update sync history
+    const historyResult = await chrome.storage.local.get(STORAGE_KEYS.SYNC_HISTORY);
+    const history = historyResult[STORAGE_KEYS.SYNC_HISTORY] || [];
+
+    history.push({
+      property: property.building.name,
+      syncedAt: new Date().toISOString(),
+      buildingId: result.data.buildingId,
+      suiteCount: result.data.suiteIds.length,
+    });
+
+    await chrome.storage.local.set({
+      [STORAGE_KEYS.SYNC_HISTORY]: history.slice(-50), // Keep last 50
+    });
+  } catch (error) {
+    console.error('[Background] Fetch error:', error);
+    throw error;
   }
-
-  const result = await response.json();
-  console.log('[Background] Property synced successfully:', result.data);
-
-  // Update sync history
-  const historyResult = await chrome.storage.local.get(STORAGE_KEYS.SYNC_HISTORY);
-  const history = historyResult[STORAGE_KEYS.SYNC_HISTORY] || [];
-
-  history.push({
-    property: property.building.name,
-    syncedAt: new Date().toISOString(),
-    buildingId: result.data.buildingId,
-    suiteCount: result.data.suiteIds.length,
-  });
-
-  await chrome.storage.local.set({
-    [STORAGE_KEYS.SYNC_HISTORY]: history.slice(-50), // Keep last 50
-  });
 }
 
 /**
@@ -164,35 +200,45 @@ async function handleManualSync() {
 /**
  * Handle extension installation
  */
-chrome.runtime.onInstalled.addListener((details) => {
+chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[Background] Extension installed:', details.reason);
 
   if (details.reason === 'install') {
     // Set default settings
-    chrome.storage.local.set({
-      [STORAGE_KEYS.SETTINGS]: {
-        apiKey: '',
-        apiBaseUrl: 'http://localhost:3000',
-        autoSync: true,
-        optimizeImages: true,
-        debugMode: false,
-      },
-      [STORAGE_KEYS.CAPTURED_PROPERTIES]: [],
-      [STORAGE_KEYS.SYNC_HISTORY]: [],
-    });
+    try {
+      await chrome.storage.local.set({
+        [STORAGE_KEYS.SETTINGS]: {
+          apiKey: '',
+          apiBaseUrl: 'http://localhost:3005',
+          autoSync: false, // Disabled by default until API key is configured
+          optimizeImages: true,
+          debugMode: false,
+        },
+        [STORAGE_KEYS.CAPTURED_PROPERTIES]: [],
+        [STORAGE_KEYS.SYNC_HISTORY]: [],
+      });
 
-    console.log('[Background] Default settings initialized');
+      console.log('[Background] Default settings initialized');
+    } catch (error) {
+      console.error('[Background] Failed to initialize settings:', error);
+    }
+  }
+
+  // Create keep-alive alarm after installation
+  try {
+    await chrome.alarms.create('keep-alive', { periodInMinutes: 1 });
+    console.log('[Background] Keep-alive alarm created');
+  } catch (error) {
+    console.error('[Background] Failed to create alarm:', error);
   }
 });
 
 /**
  * Keep service worker alive
  */
-chrome.alarms.create('keep-alive', { periodInMinutes: 1 });
-
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === 'keep-alive') {
-    // Just a ping to keep service worker alive
+    console.log('[Background] Keep-alive ping');
   }
 });
 
